@@ -25,3 +25,26 @@ function getComputerChoice() {
             return 'scissors';
    }
 }
+
+function getHumanChoice() {
+    /*
+        Goal:
+        Get input that is either 'rock', 'paper', or 'scissors' and return it
+
+        Algorithm:
+        CREATE a variable 'input'
+        ASK user 'Rock, Paper, Scissors' and put input in 'input'
+        CALL toLowerCase on 'input'
+        IF 'input' is not 'rock' or 'paper' or 'scissors'
+            RETURN null
+        ELSE
+            RETURN 'input'
+        ENDIF
+    */
+    let input = prompt('Rock, Paper, Scissors').toLowerCase();
+    if (input != 'rock' && input != 'paper' && input != 'scissors') {
+        return null;
+    }
+    return input;
+}
+
