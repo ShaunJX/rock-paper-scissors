@@ -48,18 +48,55 @@ function getHumanChoice() {
     return input;
 }
 
-let humanScore = 0;
-let computerScore = 0;
 
-function playRound(humanChoice, computerChoice) {
+
+
+function playGame() {
+    /*
+        Goal:
+        Play 5 rounds. Whoever has the highest score wins the game. If both scores are equal, declare a draw.
+
+        Algorithm:
+        CREATE variables, 'humanScore' and 'computerScore'
+        SET 'humanScore' and 'computerScore' to 0
+        CREATE 'playRound' function
+        CREATE constant, 'rounds'
+        SET 'rounds' to 5
+        CREATE variable, 'currentRound'
+        SET 'currentRound' to 1
+        CREATE variable 'keepGoing'
+        SET 'keepGoing' to True
+        WHILE 'keepGoing' is True
+            CALL 'getHumanChoice' function
+            CALL 'getComputerChoice' function
+            CALL 'playRound' function with results from 'getHumanChoice' and 'getComputerChoice'
+            INCREMENT 'currentRound'
+            IF 'currentRound' is greater than 'rounds'
+                SET 'keepGoing' to False
+            ENDIF
+        ENDWHILE
+
+        IF 'humanScore' is greater than 'computerScore'
+            PRINT 'Human wins with 'humanScore'! Congratulations!'
+        ELSE IF 'computerScore' is greater than 'humanScore'
+            PRINT 'Computer wins with 'computerScore'! Better luck next time!'
+        ELSE
+            PRINT 'It's a draw!'
+    */
+    let humanScore = 0;
+    let computerScore = 0; 
+
+    function playRound(humanChoice, computerChoice) {
     /*
         Goal:
         if human wins, increment humanScore
         if computer wins, increment computerScore
         log who wins and what beats what (eg. 'Computer wins! Rock beats Scissors')
+        if draw, log it
 
         Algorithm:
         IF humanChoice = computerChoice
+            PRINT 'It's a draw!'
             RETURN undefined
         ENDIF
         IF humanChoice = 'rock'
@@ -90,6 +127,7 @@ function playRound(humanChoice, computerChoice) {
     */
     if (humanChoice === computerChoice) {
         // draw
+        console.log('It\'s a draw!');
         return undefined;
     }
 
@@ -124,4 +162,28 @@ function playRound(humanChoice, computerChoice) {
             humanScore++;
         }
     }
+    }
+
+    const rounds = 5;
+    let currentRound = 1;
+    let keepGoing = true;
+
+    while (keepGoing) {
+        playRound(getHumanChoice(), getComputerChoice());
+        currentRound++;
+        if (currentRound > rounds) {
+            keepGoing = false;
+        }
+    }
+
+    if (humanScore > computerScore) {
+        console.log(`Human wins with ${humanScore}! Congratulations!`);
+    } else if (computerScore > humanScore) {
+        console.log(`Computer wins with ${computerScore}! Better luck next time!`);
+    } else {
+        console.log('It\'s a draw!');
+    }
+
 }
+
+playGame()
